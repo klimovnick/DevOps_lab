@@ -1,0 +1,32 @@
+services:
+  backend:
+    image: backend:2.0
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: backend
+    restart: always
+    environment:
+      DATA_FILE: /data/data.txt
+    volumes:
+      - ./data:/data
+    networks:
+      - app-network
+
+  frontend:
+    image: frontend:2.0
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
