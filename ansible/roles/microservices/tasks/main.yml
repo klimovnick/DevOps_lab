@@ -1,0 +1,21 @@
+---
+- name: Install Docker
+  ansible.builtin.import_tasks: install.yml
+  tags:
+    - install
+
+- name: Deploy microservices
+  ansible.builtin.import_tasks: deploy.yml
+  tags:
+    - deploy
+
+- name: Start microservices
+  ansible.builtin.import_tasks: start.yml
+  tags:
+    - start
+    - deploy
+
+- name: Stop microservices
+  ansible.builtin.import_tasks: stop.yml
+  tags:
+    - stop

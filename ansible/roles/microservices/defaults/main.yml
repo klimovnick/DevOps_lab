@@ -1,0 +1,21 @@
+---
+# Рабочая директория на Ubuntu
+project_dir: /opt/microservices
+
+# GitHub-репозитории
+frontend_repo: "https://github.com/klimovnick/frontend.git"
+backend_repo: "https://github.com/klimovnick/backend.git"
+devops_repo: "https://github.com/klimovnick/DevOps_lab.git"
+
+# Ветки микросервисов
+frontend_branch: "main"
+backend_branch: "main"
+devops_branch: "main"
+
+# Директории репозиториев на Ubuntu
+frontend_dir: "{{ project_dir }}/frontend"
+backend_dir: "{{ project_dir }}/backend"
+devops_dir: "{{ project_dir }}/DevOps"
+
+# Docker Compose
+compose_file: "{{ devops_dir }}/docker-compose.yml"

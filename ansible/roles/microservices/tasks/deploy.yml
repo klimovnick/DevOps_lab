@@ -1,0 +1,36 @@
+
+---
+- name: Create project directory
+  ansible.builtin.file:
+    path: "{{ project_dir }}"
+    state: directory
+    mode: '0755'
+
+- name: Clone Backend repository
+  ansible.builtin.git:
+    repo: "{{ backend_repo }}"
+    dest: "{{ backend_dir }}"
+    version: "{{ backend_branch }}"
+    update: true
+
+- name: Clone Frontend repository
+  ansible.builtin.git:
+    repo: "{{ frontend_repo }}"
+    dest: "{{ frontend_dir }}"
+    version: "{{ frontend_branch }}"
+    update: true
+
+- name: Clone DevOps repository
+  ansible.builtin.git:
+    repo: "{{ devops_repo }}"
+    dest: "{{ devops_dir }}"
+    version: "{{ devops_branch }}"
+    update: true
+
+- name: Create directory for application data
+  ansible.builtin.file:
+    path: "{{ devops_dir }}/data"
+    state: directory
+    mode: '0755'
+
+

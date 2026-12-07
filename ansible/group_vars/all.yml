@@ -1,0 +1,6 @@
+---
+project_dir: /opt/microservices
+
+frontend_branch: "main"
+backend_branch: "main"
+devops_branch: "main"

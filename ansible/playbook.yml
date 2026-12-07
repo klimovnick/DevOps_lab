@@ -1,0 +1,7 @@
+---
+- name: Deploy microservices
+  hosts: servers
+  become: true
+
+  roles:
+    - microservices
